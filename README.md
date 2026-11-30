@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CarWise: used-car buying advisor (Switzerland, FR first)
 
-## Getting Started
+> *La bonne voiture d'occasion. Au bon prix. Sans mauvaise surprise.*
 
-First, run the development server:
+- **Strategy, competition, monetization, financial model, roadmap:** [`docs/STRATEGY.md`](docs/STRATEGY.md)
+- **12-month model (editable assumptions):** `node scripts/financial-model.mjs` → [`docs/financial-model-output.md`](docs/financial-model-output.md)
+- **Logo:** [`public/brand/carwise-logo.svg`](public/brand/carwise-logo.svg), [`public/brand/carwise-mark.svg`](public/brand/carwise-mark.svg) (favicon: `src/app/icon.svg`)
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional: Supabase + Stripe keys
+npm run dev                  # http://localhost:3000 → /fr
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without keys, leads are logged to the console in dev, and checkout falls back to the waitlist (HTTP 501).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What's inside
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Area | Path |
+|---|---|
+| Recommendation engine (deterministic, no LLM) | `src/lib/scoring.ts` |
+| Price model (transparent depreciation curve) | `src/lib/pricing.ts` |
+| Swiss running-cost model (TCO) | `src/lib/costs.ts` |
+| Vehicle dataset with provenance notes (35 models) | `src/data/vehicles.ts` |
+| Questionnaire → results | `src/app/[locale]/conseiller`, `src/app/[locale]/resultats` |
+| Deal check + negotiation | `src/app/[locale]/bonne-affaire` |
+| Compare / TCO / checklist / model guides | `comparer`, `cout-total`, `avant-achat`, `modeles/[slug]` |
+| Lead capture (Supabase REST) / Stripe Checkout (CHF, TWINT via Dashboard) | `src/app/api/leads`, `src/app/api/checkout` |
+| Database schema | `supabase/schema.sql` |
+| i18n: `fr` live, `de`/`it` routed to a waitlist | `src/lib/i18n.ts`, `src/app/[locale]/layout.tsx` |
 
-## Learn More
+## Data honesty: read before launch
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **No numeric value is "verified" yet.** Reliability, depreciation rates and known issues are *editorial estimates*. Used prices come from a *model*, not from market quotes. The UI labels every figure (Vérifié / Estimation / Avis éditorial).
+- **No listings are fabricated or scraped.** AutoScout24.ch has no public API, and its search URL format couldn't be verified (automated access is blocked). The "Annonces" button opens the marketplace and shows the exact filters to set. Replace `src/lib/listings.ts` once a partnership defines deep links and tracking.
+- Before going live, have the dataset reviewed by 2–3 independent garagistes and get a legal review of the T&Cs, the nLPD privacy policy, and the insurance/credit lead flows (FINMA / LCC).
