@@ -158,7 +158,7 @@ function Bubble({ children }: { children: React.ReactNode }) {
   );
 }
 
-const MIN_BUDGET = 3000;
+const MIN_BUDGET = 500;
 const MAX_BUDGET = 250000;
 
 function BudgetInput({ value, onChange, onSubmit }: { value: number; onChange: (n: number) => void; onSubmit: () => void }) {
@@ -198,7 +198,7 @@ function BudgetInput({ value, onChange, onSubmit }: { value: number; onChange: (
         </div>
       </label>
       <p id="budget-help" className={`text-sm ${touched && error ? "text-rust" : "text-slate"}`}>
-        {touched && error ? error : "Votre plafond réel, sans arrondir. Nous chercherons aussi des options moins chères."}
+        {touched && error ? error : amount && amount < 3000 ? "Petit budget : nous chercherons des modèles anciens mais réputés fiables, et vous dirons quoi vérifier." : "Votre plafond réel, sans arrondir. Nous chercherons aussi des options moins chères."}
       </p>
       <button className="btn btn-primary w-full sm:w-auto" disabled={!!error}>Continuer</button>
     </form>

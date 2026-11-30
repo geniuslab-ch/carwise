@@ -45,6 +45,7 @@ export interface Vehicle {
   strengths: string[];
   weaknesses: string[];
   inspect: string[];
+  /** AutoScout24.ch search keys, verified against /fr/s/mo-{model}/mk-{make} on 2026-11-30 */
   as24: { make: string; model: string };
 }
 
@@ -63,7 +64,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Consommation très basse en ville (≈4 l/100)", "Fiabilité de la chaîne hybride Toyota", "Boîte automatique sans embrayage à user"],
     weaknesses: ["Places arrière et coffre limités", "Moteur bruyant en forte accélération (e-CVT)"],
     inspect: ["Diagnostic du système hybride (batterie, onduleur) en garage", "Batterie 12 V", "Disques de frein (peu sollicités, peuvent rouiller)"],
-    as24: { make: "Toyota", model: "Yaris" },
+    as24: { make: "toyota", model: "yaris" },
   },
   {
     slug: "toyota-yaris-hybride-3",
@@ -77,7 +78,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Petit budget, grande tranquillité", "Coûts d'entretien très faibles", "Idéale en ville et pour les novices"],
     weaknesses: ["Intérieur daté", "Peu agréable sur autoroute à 120 km/h"],
     inspect: ["État de la batterie hybride (diagnostic)", "Étriers de frein arrière", "Historique d'entretien complet"],
-    as24: { make: "Toyota", model: "Yaris" },
+    as24: { make: "toyota", model: "yaris" },
   },
   {
     slug: "toyota-corolla-hybride",
@@ -91,7 +92,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Référence de fiabilité de sa catégorie", "Version Touring Sports (break) très pratique", "Faible consommation, même en usage mixte"],
     weaknesses: ["Garde au toit arrière limitée (5 portes)", "Écran multimédia lent sur les premiers millésimes"],
     inspect: ["Diagnostic hybride", "Mises à jour logicielles multimédia", "Usure pneus/train avant"],
-    as24: { make: "Toyota", model: "Corolla" },
+    as24: { make: "toyota", model: "corolla" },
   },
   {
     slug: "toyota-auris-hybride",
@@ -105,7 +106,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Excellent rapport fiabilité/prix sous CHF 15 000", "Mécanique éprouvée (celle de la Prius)", "Break Touring Sports disponible"],
     weaknesses: ["Comportement routier sans saveur", "Finition simple"],
     inspect: ["Diagnostic de la batterie hybride", "Pompe à eau de l'onduleur", "Corrosion sous caisse (sel)"],
-    as24: { make: "Toyota", model: "Auris" },
+    as24: { make: "toyota", model: "auris" },
   },
   {
     slug: "toyota-c-hr-hybride",
@@ -119,7 +120,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Style et position de conduite surélevée", "Hybride sobre et fiable", "Bonne valeur de revente"],
     weaknesses: ["Visibilité arrière médiocre", "Places arrière sombres et étroites"],
     inspect: ["Diagnostic hybride", "Caméra de recul et capteurs", "Jantes (grandes jantes = pneus chers)"],
-    as24: { make: "Toyota", model: "C-HR" },
+    as24: { make: "toyota", model: "c-hr" },
   },
   {
     slug: "toyota-rav4-hybride",
@@ -133,7 +134,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["SUV familial 4×4 très sobre", "Excellente tenue de valeur", "Grand coffre de 580 l"],
     weaknesses: ["Prix d'achat élevé en occasion", "Moteur sonore en forte accélération"],
     inspect: ["Diagnostic hybride", "Batterie 12 V (décharges signalées)", "Historique d'entretien en réseau"],
-    as24: { make: "Toyota", model: "RAV4" },
+    as24: { make: "toyota", model: "rav-4" },
   },
   {
     slug: "toyota-prius-plus",
@@ -147,7 +148,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["7 places hybride très fiable", "Très faible coût d'usage pour une famille", "Mécanique taxi-proof"],
     weaknesses: ["Coffre réduit en configuration 7 places", "Performances modestes"],
     inspect: ["Diagnostic de la batterie hybride", "Pompe de l'onduleur", "Usure intérieure (souvent ex-taxi/VTC)"],
-    as24: { make: "Toyota", model: "Prius+" },
+    as24: { make: "toyota", model: "prius-plus" },
   },
   {
     slug: "honda-jazz-ehev",
@@ -161,7 +162,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Habitabilité record pour une citadine (Magic Seats)", "Hybride sobre et fiable", "Confort de suspension"],
     weaknesses: ["Prix d'occasion encore élevé", "Peu d'exemplaires sur le marché"],
     inspect: ["Diagnostic hybride", "Mécanisme des sièges Magic Seats", "Mises à jour multimédia"],
-    as24: { make: "Honda", model: "Jazz" },
+    as24: { make: "honda", model: "jazz" },
   },
   {
     slug: "honda-cr-v",
@@ -175,7 +176,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["4×4 très fiable à petit budget", "Coffre immense", "Moteur essence atmosphérique robuste"],
     weaknesses: ["Consommation élevée en ville", "Multimédia daté"],
     inspect: ["Vidange du différentiel arrière (Real Time 4WD)", "Compresseur de climatisation", "Bruits de train avant"],
-    as24: { make: "Honda", model: "CR-V" },
+    as24: { make: "honda", model: "cr-v" },
   },
   {
     slug: "mazda-2",
@@ -189,7 +190,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Moteur atmosphérique simple et fiable", "Agréable à conduire", "Assurance et entretien bon marché"],
     weaknesses: ["Places arrière étroites", "Bruits de roulement sur autoroute"],
     inspect: ["Écran tactile (problèmes de « ghost touch » connus)", "Embrayage", "Climatisation"],
-    as24: { make: "Mazda", model: "2" },
+    as24: { make: "mazda", model: "2" },
   },
   {
     slug: "mazda-3",
@@ -203,7 +204,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Boîte auto classique (convertisseur) robuste", "Excellent comportement routier", "Bon rapport prix/équipement"],
     weaknesses: ["Coffre moyen", "Insonorisation perfectible"],
     inspect: ["Écran tactile Mazda Connect", "Niveau d'huile (diesel)", "Rouille sur les bas de caisse"],
-    as24: { make: "Mazda", model: "3" },
+    as24: { make: "mazda", model: "3" },
   },
   {
     slug: "mazda-cx-5",
@@ -217,7 +218,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Finition proche du premium", "4×4 et boîte auto conventionnelle fiables", "Agrément de conduite"],
     weaknesses: ["Consommation de l'essence en ville", "Coffre plus petit que la concurrence"],
     inspect: ["Freinage d'urgence automatique (faux déclenchements signalés)", "Système multimédia", "Huile moteur (diesel)"],
-    as24: { make: "Mazda", model: "CX-5" },
+    as24: { make: "mazda", model: "cx-5" },
   },
   {
     slug: "skoda-octavia-combi-tdi-4x4",
@@ -231,7 +232,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Le break familial suisse par excellence", "Coffre de 610 l", "Gros rouleur sobre en 4×4"],
     weaknesses: ["Diesel peu adapté aux petits trajets (FAP)", "Pièces DSG/Haldex coûteuses si négligées"],
     inspect: ["Vidange DSG tous les 60 000 km", "Entretien de l'embrayage Haldex (4×4)", "État du filtre à particules et du système AdBlue (dès 2018)"],
-    as24: { make: "Skoda", model: "Octavia" },
+    as24: { make: "skoda", model: "octavia" },
   },
   {
     slug: "skoda-superb-combi",
@@ -245,7 +246,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Espace de limousine à prix de familiale", "Confort sur long trajet", "4×4 + DSG robuste si entretenu"],
     weaknesses: ["Gabarit encombrant en ville", "Diesel : FAP et AdBlue à surveiller"],
     inspect: ["Factures de vidange DSG et Haldex", "Système AdBlue", "Hayon électrique et électronique de confort"],
-    as24: { make: "Skoda", model: "Superb" },
+    as24: { make: "skoda", model: "superb" },
   },
   {
     slug: "skoda-kodiaq",
@@ -259,7 +260,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["7 places en option, 4×4, grand coffre", "Très pratique pour les familles nombreuses", "Bonne capacité de remorquage"],
     weaknesses: ["3e rangée d'appoint seulement", "Entretien DSG/Haldex à respecter"],
     inspect: ["Vérifier la présence réelle de la 3e rangée", "Vidanges DSG et Haldex", "FAP/AdBlue"],
-    as24: { make: "Skoda", model: "Kodiaq" },
+    as24: { make: "skoda", model: "kodiaq" },
   },
   {
     slug: "skoda-fabia",
@@ -273,7 +274,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Citadine la plus logeable du segment", "Version break (Combi) rare dans la catégorie", "Coût d'usage très bas"],
     weaknesses: ["Finition basique", "Moteur 3 cylindres vibrant à froid"],
     inspect: ["Fuites pompe à eau/thermostat (moteurs EA211)", "Embrayage", "Climatisation"],
-    as24: { make: "Skoda", model: "Fabia" },
+    as24: { make: "skoda", model: "fabia" },
   },
   {
     slug: "vw-golf-7",
@@ -287,7 +288,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Polyvalence et qualité de fabrication", "Énorme choix sur le marché suisse", "Pièces et garages partout"],
     weaknesses: ["Prix d'occasion souvent surévalués", "Électronique et DSG coûteux en cas de panne"],
     inspect: ["Fuites boîtier thermostat/pompe à eau (EA211)", "Mécatronique DSG 7 (à-coups au démarrage)", "Historique des campagnes de rappel"],
-    as24: { make: "VW", model: "Golf" },
+    as24: { make: "vw", model: "golf" },
   },
   {
     slug: "vw-polo",
@@ -301,7 +302,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Mini-Golf : spacieuse et bien finie", "Sobre et confortable", "Revente facile"],
     weaknesses: ["Prix plus élevé que ses concurrentes", "Options souvent maigres en entrée de gamme"],
     inspect: ["Mécatronique DSG si automatique", "Mises à jour logicielles", "Usure embrayage en usage urbain"],
-    as24: { make: "VW", model: "Polo" },
+    as24: { make: "vw", model: "polo" },
   },
   {
     slug: "vw-touran",
@@ -315,7 +316,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["7 vraies places modulables", "Format compact pour la ville", "Habitacle très pratique"],
     weaknesses: ["Pas de 4×4", "Prix élevé pour un monospace"],
     inspect: ["Mécatronique DSG", "Fuites pompe à eau", "Sièges 3e rangée et rails"],
-    as24: { make: "VW", model: "Touran" },
+    as24: { make: "vw", model: "touran" },
   },
   {
     slug: "suzuki-swift",
@@ -329,7 +330,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["4×4 AllGrip disponible : rare et précieux en Suisse", "Mécanique simple et fiable", "Très légère donc sobre"],
     weaknesses: ["Petit coffre", "Insonorisation et finition légères"],
     inspect: ["Système AllGrip (bruits, vidange)", "Rouille dessous (routes salées)", "Batterie 12 V (mild hybrid)"],
-    as24: { make: "Suzuki", model: "Swift" },
+    as24: { make: "suzuki", model: "swift" },
   },
   {
     slug: "suzuki-vitara",
@@ -343,7 +344,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Petit SUV 4×4 léger et abordable", "Fiable et peu coûteux à entretenir", "Idéal montagne/hiver"],
     weaknesses: ["Plastiques durs", "Places arrière moyennes"],
     inspect: ["Système AllGrip", "Corrosion (usage hivernal)", "Embrayage sur versions manuelles"],
-    as24: { make: "Suzuki", model: "Vitara" },
+    as24: { make: "suzuki", model: "vitara" },
   },
   {
     slug: "subaru-forester",
@@ -357,7 +358,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["4×4 permanent de référence en montagne", "Garde au sol et visibilité excellentes", "Très populaire en Suisse : revente facile"],
     weaknesses: ["Consommation élevée pour un « hybride »", "Performances modestes"],
     inspect: ["Vidange de la boîte CVT", "Consommation d'huile", "Batterie e-Boxer"],
-    as24: { make: "Subaru", model: "Forester" },
+    as24: { make: "subaru", model: "forester" },
   },
   {
     slug: "subaru-outback",
@@ -371,7 +372,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Break 4×4 surélevé, confort de route", "Grand coffre", "Robustesse appréciée des Suisses"],
     weaknesses: ["Consommation", "Multimédia daté"],
     inspect: ["Vidange CVT", "Consommation d'huile", "Joints et fuites moteur boxer"],
-    as24: { make: "Subaru", model: "Outback" },
+    as24: { make: "subaru", model: "outback" },
   },
   {
     slug: "kia-ceed",
@@ -385,7 +386,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Garantie constructeur 7 ans / 150 000 km, transmissible", "Bon équipement de série", "Version SW (break) très pratique"],
     weaknesses: ["Image de marque moins forte à la revente", "DCT moins douce que la manuelle"],
     inspect: ["Date de 1re immatriculation = début de garantie", "Carnet d'entretien conforme (condition de garantie)", "Comportement DCT (à-coups)"],
-    as24: { make: "Kia", model: "Ceed" },
+    as24: { make: "kia", model: "ceed" },
   },
   {
     slug: "kia-sportage",
@@ -399,7 +400,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Garantie Kia 7 ans potentiellement encore active", "SUV familial bien équipé", "4×4 disponible"],
     weaknesses: ["Consommation du 1.6 T-GDI", "DCT parfois hésitante à basse vitesse"],
     inspect: ["Garantie restante", "Comportement DCT", "Consommation d'huile"],
-    as24: { make: "Kia", model: "Sportage" },
+    as24: { make: "kia", model: "sportage" },
   },
   {
     slug: "hyundai-i30",
@@ -413,7 +414,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Excellent rapport prix/équipement", "Fiabilité solide", "Break Wagon disponible"],
     weaknesses: ["Décote plus rapide qu'une Golf", "Comportement routier neutre"],
     inspect: ["Garantie constructeur restante", "Embrayage", "Mises à jour multimédia"],
-    as24: { make: "Hyundai", model: "i30" },
+    as24: { make: "hyundai", model: "i30" },
   },
   {
     slug: "hyundai-tucson",
@@ -427,7 +428,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["SUV familial spacieux et abordable", "Fiabilité correcte", "Bon rapport taille/prix"],
     weaknesses: ["1.6 GDI atmosphérique un peu juste chargé", "Consommation en ville"],
     inspect: ["DCT (à-coups)", "Bruits de train avant", "Historique d'entretien"],
-    as24: { make: "Hyundai", model: "Tucson" },
+    as24: { make: "hyundai", model: "tucson" },
   },
   {
     slug: "dacia-duster",
@@ -441,7 +442,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["4×4 le moins cher du marché", "Simple, robuste, bon marché à réparer", "Tient bien sa valeur"],
     weaknesses: ["Sécurité passive moyenne (Euro NCAP 3 étoiles)", "Bruyant sur autoroute"],
     inspect: ["Corrosion sous caisse", "Transmission 4×4", "Équipements électriques"],
-    as24: { make: "Dacia", model: "Duster" },
+    as24: { make: "dacia", model: "duster" },
   },
   {
     slug: "dacia-jogger",
@@ -455,7 +456,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["7 places au prix d'une citadine", "Coûts d'usage très bas", "Récent : garantie parfois active"],
     weaknesses: ["Euro NCAP 1 étoile (2021)", "Finition et insonorisation basiques"],
     inspect: ["Garantie restante", "Sièges 3e rangée", "Équipement de sécurité (aides à la conduite)"],
-    as24: { make: "Dacia", model: "Jogger" },
+    as24: { make: "dacia", model: "jogger" },
   },
   {
     slug: "peugeot-3008",
@@ -469,7 +470,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Design et intérieur i-Cockpit modernes", "Boîte EAT8 agréable", "Bon coffre"],
     weaknesses: ["Moteur 1.2 PureTech à éviter", "Décote rapide", "Électronique parfois capricieuse"],
     inspect: ["Factures de courroie de distribution", "Réservoir et injecteur AdBlue", "Bugs de l'écran central"],
-    as24: { make: "Peugeot", model: "3008" },
+    as24: { make: "peugeot", model: "3008" },
   },
   {
     slug: "volvo-xc60",
@@ -483,7 +484,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Sécurité de premier plan", "Confort et finition premium", "4×4 de série sur la plupart des versions suisses"],
     weaknesses: ["Pièces et entretien chers", "Multimédia Sensus lent"],
     inspect: ["Suspension pneumatique (si équipée)", "FAP/AdBlue (diesel)", "Écran central et caméras"],
-    as24: { make: "Volvo", model: "XC60" },
+    as24: { make: "volvo", model: "xc60" },
   },
   {
     slug: "bmw-serie-3-touring",
@@ -497,7 +498,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Plaisir de conduite de référence", "Diesel B47 sobre et puissant", "Boîte ZF 8 très fiable"],
     weaknesses: ["Entretien et pneus coûteux", "Décote plus rapide qu'une Toyota"],
     inspect: ["Bruits de chaîne de distribution à froid", "Boîte de transfert xDrive", "Historique BMW Service Inclusive"],
-    as24: { make: "BMW", model: "320" },
+    as24: { make: "bmw", model: "320" },
   },
   {
     slug: "tesla-model-3",
@@ -511,7 +512,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Coût énergétique très bas avec recharge à domicile", "Réseau Superchargeur", "Entretien minimal"],
     weaknesses: ["Assurance chère, pneus usés vite", "Qualité d'assemblage variable", "Décote rapide (baisses de prix du neuf)"],
     inspect: ["Santé de la batterie (SOH) et autonomie réelle", "Bras de suspension avant (grincements connus)", "Options logicielles transférées (Autopilot amélioré/FSD)"],
-    as24: { make: "Tesla", model: "Model 3" },
+    as24: { make: "tesla", model: "model-3" },
   },
   {
     slug: "renault-zoe",
@@ -525,7 +526,7 @@ export const vehicles: Vehicle[] = [
     strengths: ["Électrique abordable, ~300 km réels en été", "Coût d'usage minimal en ville", "Prix d'occasion devenus attractifs"],
     weaknesses: ["Charge rapide lente (50 kW max)", "Sécurité passive faible (Euro NCAP 0 étoile en 2021)"],
     inspect: ["Batterie achetée ou louée ? (exiger le document)", "Présence de la prise CCS", "Rapport de santé batterie (SOH)"],
-    as24: { make: "Renault", model: "Zoe" },
+    as24: { make: "renault", model: "zoe" },
   },
   {
     slug: "hyundai-kona-electrique",
@@ -539,7 +540,120 @@ export const vehicles: Vehicle[] = [
     strengths: ["Grande autonomie (~400 km réels en été)", "Très efficient", "Coûts d'entretien faibles"],
     weaknesses: ["Places arrière et coffre petits", "Motricité limitée (traction puissante)"],
     inspect: ["Preuve d'exécution du rappel batterie (2021)", "SOH batterie", "Pompe à chaleur (selon version)"],
-    as24: { make: "Hyundai", model: "Kona" },
+    as24: { make: "hyundai", model: "kona" },
+  },
+  // ── Older, simple and reliable models for small budgets (from ~CHF 800) ─────────────────────
+  {
+    slug: "toyota-yaris-2",
+    make: "Toyota", model: "Yaris", generation: "II (XP90)", body: "citadine", fuel: "essence",
+    production: [2006, 2011], recommendedYears: [2006, 2011],
+    engine: "1.3 VVT-i 87 ch", gearbox: "Manuelle 5",
+    avoid: ["Boîte robotisée MMT (embrayage et actionneur coûteux)", "1.4 D-4D diesel pour de petits trajets"],
+    newPriceCHF: 19000, retention: 0.875, reliability: 88,
+    consumption: { city: 7.0, highway: 5.2 }, maintenanceCHF: 450, insuranceGroup: 1, taxBand: 1,
+    seats: 5, bootL: 272, awd: "non", automatic: "option", powerKw: 64, comfort: 3, fun: 2, kmCeiling: 250000,
+    strengths: ["Mécanique simple et très fiable", "Pièces bon marché partout", "Idéale premier achat à petit budget"],
+    weaknesses: ["Corrosion possible sur les exemplaires hivernés", "Équipement de sécurité d'une autre époque"],
+    inspect: ["Rouille : bas de caisse, passages de roue, berceau", "Date et rapport de la dernière MFK", "Embrayage et boîte (craquements)"],
+    as24: { make: "toyota", model: "yaris" },
+  },
+  {
+    slug: "honda-jazz-2",
+    make: "Honda", model: "Jazz", generation: "II (GE)", body: "citadine", fuel: "essence",
+    production: [2008, 2015], recommendedYears: [2008, 2015],
+    engine: "1.2 ou 1.4 i-VTEC", gearbox: "Manuelle 5",
+    avoid: ["Boîte robotisée i-Shift (à-coups, réparations coûteuses)"],
+    newPriceCHF: 20000, retention: 0.875, reliability: 90,
+    consumption: { city: 6.8, highway: 5.0 }, maintenanceCHF: 450, insuranceGroup: 1, taxBand: 1,
+    seats: 5, bootL: 337, awd: "non", automatic: "option", powerKw: 73, comfort: 3, fun: 2, kmCeiling: 250000,
+    strengths: ["Fiabilité Honda légendaire", "Habitabilité exceptionnelle (Magic Seats)", "Très peu de pannes coûteuses"],
+    weaknesses: ["Bruyante sur autoroute", "Suspension ferme"],
+    inspect: ["Rouille sous caisse", "Compresseur de climatisation", "Historique MFK et factures"],
+    as24: { make: "honda", model: "jazz" },
+  },
+  {
+    slug: "toyota-prius-2",
+    make: "Toyota", model: "Prius", generation: "II (XW20)", body: "compacte", fuel: "hybride",
+    production: [2004, 2009], recommendedYears: [2005, 2009],
+    engine: "1.5 Hybrid 112 ch", gearbox: "Automatique e-CVT",
+    avoid: ["Exemplaires au-delà de 250’000 km sans diagnostic de la batterie hybride"],
+    newPriceCHF: 38000, retention: 0.86, reliability: 86,
+    consumption: { city: 4.6, highway: 5.6 }, maintenanceCHF: 500, insuranceGroup: 1, taxBand: 2,
+    seats: 5, bootL: 408, awd: "non", automatic: "oui", powerKw: 82, comfort: 3, fun: 1, kmCeiling: 300000,
+    strengths: ["Automatique très sobre à tout petit prix", "Mécanique éprouvée par les taxis", "Grand hayon pratique"],
+    weaknesses: ["Batterie hybride âgée : remplacement possible", "Performances modestes"],
+    inspect: ["Diagnostic de la batterie hybride (indispensable)", "Pompe de l'onduleur", "Phares et éclairage (MFK)"],
+    as24: { make: "toyota", model: "prius" },
+  },
+  {
+    slug: "toyota-auris-1",
+    make: "Toyota", model: "Auris", generation: "I (E150)", body: "compacte", fuel: "essence",
+    production: [2007, 2012], recommendedYears: [2007, 2012],
+    engine: "1.6 Dual VVT-i 124/132 ch", gearbox: "Manuelle 5/6",
+    avoid: ["Boîte robotisée MMT", "1.4 D-4D et 2.2 D-4D diesel (joint de culasse sur le 2.2)"],
+    newPriceCHF: 26000, retention: 0.86, reliability: 86,
+    consumption: { city: 8.4, highway: 5.8 }, maintenanceCHF: 480, insuranceGroup: 1, taxBand: 2,
+    seats: 5, bootL: 354, awd: "non", automatic: "option", powerKw: 91, comfort: 3, fun: 2, kmCeiling: 250000,
+    strengths: ["Compacte spacieuse et fiable à petit prix", "Moteur essence robuste", "Entretien simple"],
+    weaknesses: ["Consommation en ville", "Finition intérieure moyenne"],
+    inspect: ["Pompe à eau", "Rouille", "Embrayage"],
+    as24: { make: "toyota", model: "auris" },
+  },
+  {
+    slug: "suzuki-swift-3",
+    make: "Suzuki", model: "Swift", generation: "III (MZ/EZ)", body: "citadine", fuel: "essence",
+    production: [2005, 2010], recommendedYears: [2005, 2010],
+    engine: "1.3 ou 1.5 VVT (4×4 dispo.)", gearbox: "Manuelle 5",
+    avoid: [],
+    newPriceCHF: 17000, retention: 0.86, reliability: 86,
+    consumption: { city: 7.4, highway: 5.4 }, maintenanceCHF: 400, insuranceGroup: 1, taxBand: 1,
+    seats: 5, bootL: 213, awd: "option", automatic: "option", powerKw: 68, comfort: 2, fun: 4, kmCeiling: 230000,
+    strengths: ["4×4 à tout petit budget", "Simple et robuste", "Agréable à conduire"],
+    weaknesses: ["Très petit coffre", "Corrosion fréquente"],
+    inspect: ["Rouille (seuils, passages de roue)", "Transmission 4×4", "Date de la dernière MFK"],
+    as24: { make: "suzuki", model: "swift" },
+  },
+  {
+    slug: "mazda-2-dh",
+    make: "Mazda", model: "2", generation: "II (DE)", body: "citadine", fuel: "essence",
+    production: [2007, 2014], recommendedYears: [2008, 2014],
+    engine: "1.3 ou 1.5 MZR", gearbox: "Manuelle 5",
+    avoid: [],
+    newPriceCHF: 17000, retention: 0.855, reliability: 85,
+    consumption: { city: 7.0, highway: 5.0 }, maintenanceCHF: 420, insuranceGroup: 1, taxBand: 1,
+    seats: 5, bootL: 250, awd: "non", automatic: "option", powerKw: 63, comfort: 3, fun: 4, kmCeiling: 220000,
+    strengths: ["Légère et économique", "Mécanique fiable", "Prix d'achat très bas"],
+    weaknesses: ["Corrosion à surveiller", "Insonorisation"],
+    inspect: ["Rouille", "Embrayage", "Suspension arrière"],
+    as24: { make: "mazda", model: "2" },
+  },
+  {
+    slug: "skoda-octavia-2-combi",
+    make: "Škoda", model: "Octavia Combi", generation: "II (1Z)", body: "break", fuel: "diesel",
+    production: [2004, 2013], recommendedYears: [2006, 2013],
+    engine: "1.9 TDI 105 ch (ou 1.6 MPI essence pour petits trajets)", gearbox: "Manuelle 5",
+    avoid: ["1.4 TSI / 1.8 TSI 2008–2012 (chaîne de distribution, consommation d'huile)", "2.0 TDI PD 140 ch (culasse)"],
+    newPriceCHF: 32000, retention: 0.85, reliability: 80,
+    consumption: { city: 6.6, highway: 4.9 }, maintenanceCHF: 600, insuranceGroup: 1, taxBand: 2,
+    seats: 5, bootL: 580, awd: "option", automatic: "option", powerKw: 77, comfort: 3, fun: 2, kmCeiling: 300000,
+    strengths: ["Grand break familial à tout petit prix", "1.9 TDI quasi inusable si entretenu", "4×4 disponible"],
+    weaknesses: ["Diesel ancien : vérifier la vignette pollution si vous allez à l'étranger", "Usure de l'embrayage/volant moteur"],
+    inspect: ["Courroie de distribution (factures)", "Volant moteur bimasse (bruits au ralenti)", "Haldex sur les 4×4"],
+    as24: { make: "skoda", model: "octavia" },
+  },
+  {
+    slug: "subaru-forester-sh",
+    make: "Subaru", model: "Forester", generation: "III (SH)", body: "suv", fuel: "essence",
+    production: [2008, 2013], recommendedYears: [2008, 2013],
+    engine: "2.0 boxer 150 ch AWD", gearbox: "Manuelle 5 (réducteur) ou automatique 4",
+    avoid: ["2.0D boxer diesel (vilebrequin sur les premiers millésimes)"],
+    newPriceCHF: 36000, retention: 0.86, reliability: 80,
+    consumption: { city: 10.0, highway: 7.6 }, maintenanceCHF: 650, insuranceGroup: 2, taxBand: 3,
+    seats: 5, bootL: 450, awd: "oui", automatic: "option", powerKw: 110, comfort: 3, fun: 2, kmCeiling: 280000,
+    strengths: ["4×4 permanent robuste pour la montagne", "Très répandu en Suisse : pièces faciles", "Garde au sol"],
+    weaknesses: ["Consommation élevée", "Fuites d'huile possibles sur boxer âgé"],
+    inspect: ["Fuites d'huile et joints de culasse", "Courroie de distribution", "Rouille sous caisse"],
+    as24: { make: "subaru", model: "forester" },
   },
 ];
 

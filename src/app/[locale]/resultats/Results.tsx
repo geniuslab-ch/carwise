@@ -14,6 +14,14 @@ export function Results({ profile, locale }: { profile: Profile; locale: string 
   const [weights, setWeights] = useState(() => weightsFor(profile.priorities));
   const [showWeights, setShowWeights] = useState(false);
   const { results, eligibleCount, totalCount } = useMemo(() => recommend(profile, weights), [profile, weights]);
+  // Small budgets: if few matches, show the closest options a little above budget — clearly labelled, never mixed in.
+  const stretchBudget = Math.max(1500, Math.round((profile.budget * 1.8) / 100) * 100);
+  const stretch = useMemo(() => {
+    if (profile.budget >= 3000 || results.length >= 3) return [];
+    const shown = new Set(results.map((r) => r.vehicle.slug));
+    return recommend({ ...profile, budget: stretchBudget }, weights).results.filter((r) => !shown.has(r.vehicle.slug)).slice(0, 3);
+  }, [profile, weights, results, stretchBudget]);
+  const allUnderBudget = `https://www.autoscout24.ch/fr/s?priceTo=${Math.round(profile.budget)}`;
   const summary = [
     chf(profile.budget), USAGE_LABELS[profile.usage], `${num(profile.kmPerYear)} km/an`,
     profile.bodies.length ? profile.bodies.map((b) => BODY_LABELS[b]).join("/") : null,
@@ -26,7 +34,7 @@ export function Results({ profile, locale }: { profile: Profile; locale: string 
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="eyebrow">Vos recommandations</p>
-          <h1 className="font-display mt-2 text-[1.9rem] leading-tight font-bold sm:text-5xl">{results.length ? `Vos ${results.length} achats les plus intelligents` : "Aucun modèle ne correspond… encore"}</h1>
+          <h1 className="font-display mt-2 text-[1.9rem] leading-tight font-bold sm:text-5xl">{results.length ? (results.length === 1 ? "Votre achat le plus intelligent" : `Vos ${results.length} achats les plus intelligents`) : profile.budget < 3000 ? `À ${chf(profile.budget)}, il faut chercher malin` : "Aucun modèle ne correspond… encore"}</h1>
           <div className="mt-4 flex flex-wrap gap-2">
             {summary.map((s) => <span key={s} className="rounded-full border border-mist bg-card px-3 py-1 text-sm">{s}</span>)}
             {profile.priorities.map((p) => <span key={p} className="rounded-full bg-signal-soft px-3 py-1 text-sm font-medium text-signal">{PRIORITY_LABELS[p]}</span>)}
@@ -50,7 +58,27 @@ export function Results({ profile, locale }: { profile: Profile; locale: string 
         </div>
       )}
 
-      {!results.length && (
+      {profile.budget < 3000 && (
+        <div className="mt-6 rounded-2xl border border-amber/40 bg-amber-soft p-4 text-sm sm:p-5">
+          <p className="font-semibold">Budget de {chf(profile.budget)} : c&apos;est possible, avec prudence.</p>
+          <ul className="mt-2 space-y-1 text-ink-2">
+            <li>• À ce prix, on trouve surtout des voitures de 12 à 20 ans. Visez la mécanique la plus simple et la plus fiable, pas l&apos;équipement.</li>
+            <li>• Exigez une <strong>MFK récente</strong> (moins de 12 mois). Une voiture « non expertisée » peut cacher des réparations qui dépassent son prix.</li>
+            <li>• Gardez CHF 500 à 1’000 de réserve pour les pneus, la batterie et un service.</li>
+            <li>• Les prix affichés sont très incertains à cet âge : c&apos;est l&apos;état réel qui compte. Une inspection vaut d&apos;autant plus.</li>
+          </ul>
+        </div>
+      )}
+
+      {!results.length && profile.budget < 3000 && (
+        <div className="card mt-6 p-5 sm:p-8">
+          <p className="font-semibold">À ce prix, aucun modèle de notre sélection n&apos;est estimé en état de rouler avec une MFK valable.</p>
+          <p className="mt-2 text-slate">Des annonces existent quand même, souvent des voitures « non expertisées » ou « pour bricoleur ». Elles peuvent valoir le coup si un garagiste les contrôle avant l&apos;achat. Voici toutes les annonces à {chf(profile.budget)} maximum, puis les modèles fiables les plus proches de votre budget.</p>
+          <a href={allUnderBudget} target="_blank" rel="noopener nofollow" className="btn btn-primary mt-5 w-full sm:w-auto">Toutes les annonces ≤ {chf(profile.budget)} sur AutoScout24 ↗</a>
+        </div>
+      )}
+
+      {!results.length && profile.budget >= 3000 && (
         <div className="card mt-8 p-8">
           <p className="font-semibold">Vos critères sont très restrictifs pour ce budget.</p>
           <p className="mt-2 text-slate">Essayez d&apos;élargir la motorisation ou la carrosserie, ou d&apos;augmenter légèrement le budget. Un 4×4 automatique 7 places sous CHF 15’000, par exemple, n&apos;existe pas en version fiable.</p>
@@ -61,6 +89,17 @@ export function Results({ profile, locale }: { profile: Profile; locale: string 
       <ol className="mt-8 space-y-5">
         {results.map((r, i) => <RecCard key={r.vehicle.slug} r={r} rank={i + 1} weights={weights} profile={profile} locale={locale} defaultOpen={i === 0} />)}
       </ol>
+
+      {stretch.length > 0 && (
+        <section className="mt-10">
+          <p className="eyebrow">Un peu au-dessus de votre budget</p>
+          <h2 className="font-display mt-1 text-2xl font-bold">Avec environ {chf(stretchBudget)}, vous auriez aussi accès à :</h2>
+          <p className="mt-1 text-sm text-slate">Prix estimés au-dessus de {chf(profile.budget)}. Certains vendeurs négocient, surtout sur les voitures anciennes. Les liens d&apos;annonces restent filtrés à votre budget.</p>
+          <ol className="mt-5 space-y-5">
+            {stretch.map((r, i) => <RecCard key={r.vehicle.slug} r={r} rank={results.length + i + 1} weights={weights} profile={profile} locale={locale} defaultOpen={false} />)}
+          </ol>
+        </section>
+      )}
 
       {results.length > 0 && (
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
@@ -90,7 +129,7 @@ function RecCard({ r, rank, weights, profile, locale, defaultOpen }: { r: Recomm
   const [open, setOpen] = useState(defaultOpen);
   const [inspect, setInspect] = useState(false);
   const v = r.vehicle;
-  const maxPrice = Math.min(profile.budget, r.priceRange[1]);
+  const maxPrice = profile.budget;
   const deprecPct = Math.round((1 - v.retention) * 100);
   return (
     <li className="card overflow-hidden rise" style={{ animationDelay: `${rank * 0.05}s` }}>

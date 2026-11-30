@@ -4,7 +4,7 @@
  */
 import { vehicles, type Vehicle } from "@/data/vehicles";
 import { annualCosts, type CostBreakdown } from "./costs";
-import { bestAffordableYear, estimatePrice, idealKmRange, NOW_YEAR, priceRange, num } from "./pricing";
+import { affordable, estimatePrice, idealKmRange, NOW_YEAR, priceRange, num } from "./pricing";
 import type { Profile, Priority } from "./profile";
 
 export type Criterion = "reliability" | "tco" | "value" | "resale" | "maintenance" | "fit";
@@ -64,12 +64,12 @@ export function isEligible(v: Vehicle, p: Profile): boolean {
   if (p.bodies.length && !p.bodies.includes(v.body)) return false;
   if (p.awd === "requis" && v.awd === "non") return false;
   if (p.gearbox === "auto" && v.automatic === "non") return false;
-  return bestAffordableYear(v, p.budget) !== null;
+  return affordable(v, p.budget) !== null;
 }
 
-export function scoreVehicle(v: Vehicle, p: Profile, year: number, weights: Record<Criterion, number>): Recommendation {
+export function scoreVehicle(v: Vehicle, p: Profile, year: number, weights: Record<Criterion, number>, km?: number): Recommendation {
   const age = NOW_YEAR - year;
-  const price = estimatePrice(v, year);
+  const price = estimatePrice(v, year, km);
   const costs = annualCosts({ vehicle: v, year, price, kmPerYear: p.kmPerYear, roads: p.roads, homeCharging: p.homeCharging });
 
   // 1. Reliability — editorial model reliability, eroded beyond 8 years and for high-km usage.
@@ -82,7 +82,8 @@ export function scoreVehicle(v: Vehicle, p: Profile, year: number, weights: Reco
 
   // 3. Value — how young a car the budget buys, plus leftover budget.
   const leftover = Math.max(0, (p.budget - price) / p.budget);
-  const value = clamp(100 - age * 6 + leftover * 25);
+  // Steep penalty for the first 8 years, gentler after: for a CHF 1’000 budget, a 2008 car is the norm, not a flaw.
+  const value = clamp(100 - Math.min(age, 8) * 6 - Math.max(0, age - 8) * 2 + leftover * 25);
 
   // 4. Resale — yearly retention 0.80 → 20 pts, 0.90 → 100 pts.
   const resale = clamp(20 + ((v.retention - 0.8) / 0.1) * 80);
@@ -133,11 +134,12 @@ export function scoreVehicle(v: Vehicle, p: Profile, year: number, weights: Reco
   if (reasons.length < 2) reasons.push(v.strengths[0]);
 
   const cautions = [...fitNotes.filter(isCaution), ...v.weaknesses.slice(0, 2)];
+  if (km) cautions.unshift(`À ce budget : exemplaire à fort kilométrage (≈ ${num(km)} km). L'état réel compte plus que le modèle.`);
   if (v.avoid.length) cautions.push(`À éviter : ${v.avoid[0]}`);
 
   return {
     vehicle: v, year, yearRange: [Math.max(v.recommendedYears[0], year - 2), year], price,
-    priceRange: priceRange(v, year), kmRange: idealKmRange(v, year), costs, scores, overall,
+    priceRange: priceRange(v, year, km), kmRange: km ? [Math.round(km * 0.8 / 5000) * 5000, km] : idealKmRange(v, year), costs, scores, overall,
     reasons: reasons.slice(0, 4), cautions: cautions.slice(0, 4),
   };
 }
@@ -146,7 +148,7 @@ export function scoreVehicle(v: Vehicle, p: Profile, year: number, weights: Reco
 export function recommend(p: Profile, weights = weightsFor(p.priorities), n = 5) {
   const eligible = vehicles.filter((v) => isEligible(v, p));
   const scored = eligible
-    .map((v) => scoreVehicle(v, p, bestAffordableYear(v, p.budget)!, weights))
+    .map((v) => { const a = affordable(v, p.budget)!; return scoreVehicle(v, p, a.year, weights, a.km); })
     .sort((a, b) => b.overall - a.overall);
   const out: Recommendation[] = [];
   const perMake: Record<string, number> = {};
